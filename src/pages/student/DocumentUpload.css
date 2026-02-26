@@ -1,0 +1,137 @@
+/* ===== Main Container ===== */
+.document-container {
+  max-width: 900px;
+  margin: 80px auto 40px;
+  padding: 0 20px;
+  font-family: "Segoe UI", sans-serif;
+  color: #e2e8f0;
+}
+
+/* ===== Page Title ===== */
+.document-title {
+  text-align: center;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #94a3b8;
+  margin-bottom: 50px;
+}
+
+/* ===== Card ===== */
+.document-card {
+  background-color: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== Section Title ===== */
+.section-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #64748b;
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #1e293b;
+}
+
+/* ===== Info Rows ===== */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #1e293b;
+  font-size: 14px;
+}
+
+.info-label {
+  color: #94a3b8;
+}
+
+.info-value {
+  color: #f1f5f9;
+  font-weight: 500;
+}
+
+/* ===== Upload Area ===== */
+.upload-area {
+  margin-top: 25px;
+  border: 2px dashed #334155;
+  border-radius: 10px;
+  padding: 35px 20px;
+  text-align: center;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.upload-area:hover {
+  background-color: #1e293b;
+  border-color: #475569;
+}
+
+.upload-text {
+  color: #94a3b8;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+/* ===== File Input ===== */
+.file-input {
+  width: 100%;
+  font-size: 14px;
+  cursor: pointer;
+  color: #e2e8f0;
+}
+
+/* ===== File Preview ===== */
+.file-preview {
+  margin-top: 20px;
+  background-color: #1e293b;
+  padding: 12px 15px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.file-name {
+  color: #cbd5e1;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: #22c55e;
+}
+
+/* ===== Upload Button ===== */
+.upload-btn {
+  margin-top: 25px;
+  width: 100%;
+  background-color: #10b981;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.upload-btn:hover {
+  background-color: #059669;
+  transform: translateY(-2px);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .document-container {
+    margin-top: 40px;
+  }
+}

@@ -1,0 +1,170 @@
+/* ===============================
+   MAIN LAYOUT
+================================= */
+.attendance-container {
+  padding: 30px;
+  background: #f1f5f9;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* ================= HEADER ================= */
+.attendance-header {
+  background: #ffffff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid #e2e8f0;
+}
+
+.attendance-header h1 {
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.attendance-header p {
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* ================= FILTER BAR ================= */
+.filter-bar {
+  background: #ffffff;
+  padding: 15px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid #e2e8f0;
+}
+
+.filter-bar input,
+.filter-bar select {
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+}
+
+/* ================= BUTTONS ================= */
+.btn-primary {
+  margin-left: auto;
+  background: #2563eb;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.btn-success {
+  background: #059669;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-success:hover {
+  background: #047857;
+}
+
+.btn-dark {
+  background: #1e293b;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-dark:hover {
+  background: #0f172a;
+}
+
+/* ================= SUCCESS MESSAGE ================= */
+.success-message {
+  background: #dcfce7;
+  color: #15803d;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #bbf7d0;
+  font-weight: 600;
+}
+
+/* ================= ADD STUDENT ================= */
+.add-student-box {
+  background: #ffffff;
+  padding: 15px;
+  margin-bottom: 20px;
+  border: 1px solid #e2e8f0;
+}
+
+.add-student-box h2 {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.add-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.add-row input {
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+}
+
+/* ================= TABLE ================= */
+.table-wrapper {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #f8fafc;
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: left;
+  border-top: 1px solid #e2e8f0;
+}
+
+tbody tr:hover {
+  background: #f1f5f9;
+}
+
+.name-cell {
+  font-weight: 600;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 20px;
+  color: #64748b;
+}
+
+/* ================= BADGES ================= */
+.badge-present {
+  background: #dcfce7;
+  color: #15803d;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-absent {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}

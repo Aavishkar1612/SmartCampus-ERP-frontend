@@ -1,0 +1,152 @@
+/* ===============================
+   MAIN CONTAINER
+================================= */
+.students-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ===============================
+   HEADER
+================================= */
+.students-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.students-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.students-header span {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* ===============================
+   CARD STYLE
+================================= */
+.students-card {
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* ===============================
+   FORM
+================================= */
+.students-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.students-form input,
+.students-form select {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  outline: none;
+  transition: 0.3s;
+}
+
+.students-form input:focus,
+.students-form select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.students-form button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.students-form button:hover {
+  background: #1d4ed8;
+}
+
+.students-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-error {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #dc2626;
+}
+
+/* ===============================
+   TABLE
+================================= */
+.students-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.students-table thead {
+  background: #f3f4f6;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.students-table th,
+.students-table td {
+  padding: 12px;
+  text-align: left;
+}
+
+.students-table tbody tr {
+  border-top: 1px solid #e5e7eb;
+  transition: 0.2s;
+}
+
+.students-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* ===============================
+   STATUS BADGES
+================================= */
+.status-active {
+  background: #dcfce7;
+  color: #15803d;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-inactive {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ===============================
+   STATES
+================================= */
+.state-msg {
+  padding: 20px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.state-error {
+  padding: 20px;
+  text-align: center;
+  color: #dc2626;
+}

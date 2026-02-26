@@ -1,254 +1,268 @@
-import { useState, useMemo } from "react"
+import { useState, useMemo } from "react";
+import "./results.css";
 
-const PASS_MARKS = 40
+const PASS_MARKS = 40;
 
 const initialData = [
-  { id: 1, name: "Rahul Sharma", subject: "Mathematics", marks: 78 },
+  { id: 1, name: "Aavishkar Bhosale", subject: "English", marks: 100 },
   { id: 2, name: "Sneha Patil", subject: "Science", marks: 92 },
   { id: 3, name: "Amit Verma", subject: "English", marks: 35 },
   { id: 4, name: "Neha Kulkarni", subject: "Physics", marks: 44 },
   { id: 5, name: "Rohit Deshmukh", subject: "Chemistry", marks: 67 },
   { id: 6, name: "Pooja Jadhav", subject: "Computer Science", marks: 88 },
   { id: 7, name: "Akash More", subject: "History", marks: 51 },
-]
+];
 
 export default function Results() {
-  const [results, setResults] = useState(initialData)
-  const [selected, setSelected] = useState(null)
-  const [editMarks, setEditMarks] = useState("")
-  const [searchQuery, setSearchQuery] = useState("")
-  const [showAdd, setShowAdd] = useState(false)
+  const [results, setResults] = useState(initialData);
+  const [selected, setSelected] = useState(null);
+  const [editMarks, setEditMarks] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [subjectFilter, setSubjectFilter] = useState("All");
+  const [sortBy, setSortBy] = useState("none");
+  const [showAdd, setShowAdd] = useState(false);
 
-  /* ---------------- LOGIC ---------------- */
+  const isPass = (m) => m >= PASS_MARKS;
 
-  const isPass = (m) => m >= PASS_MARKS
   const grade = (m) =>
-    m >= 85 ? "A" : m >= 60 ? "B" : m >= 40 ? "C" : "F"
+    m >= 85 ? "A+" :
+    m >= 75 ? "A" :
+    m >= 60 ? "B" :
+    m >= 40 ? "C" : "F";
+
+  const subjects = ["All", ...new Set(results.map(r => r.subject))];
 
   const filteredResults = useMemo(() => {
-    return results.filter(r =>
+    let data = [...results];
+
+    data = data.filter(r =>
       r.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       r.subject.toLowerCase().includes(searchQuery.toLowerCase())
-    )
-  }, [results, searchQuery])
+    );
+
+    if (subjectFilter !== "All") {
+      data = data.filter(r => r.subject === subjectFilter);
+    }
+
+    if (sortBy === "marks") {
+      data.sort((a, b) => b.marks - a.marks);
+    }
+
+    if (sortBy === "name") {
+      data.sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    return data;
+  }, [results, searchQuery, subjectFilter, sortBy]);
 
   const stats = useMemo(() => {
-    const total = results.length
-    const passed = results.filter(r => isPass(r.marks)).length
-    const failed = total - passed
+    const total = results.length;
+    const passed = results.filter(r => isPass(r.marks)).length;
+    const failed = total - passed;
     const avg = total
       ? (results.reduce((s, r) => s + r.marks, 0) / total).toFixed(1)
-      : 0
-    return { total, passed, failed, avg }
-  }, [results])
+      : 0;
+    return { total, passed, failed, avg };
+  }, [results]);
 
   const handleDelete = (id) => {
-    if (confirm("Delete this student record?")) {
-      setResults(prev => prev.filter(r => r.id !== id))
+    if (window.confirm("Delete this record?")) {
+      setResults(prev => prev.filter(r => r.id !== id));
     }
-  }
+  };
 
   const handleSave = () => {
-    const val = Number(editMarks)
-    if (val < 0 || val > 100) return alert("Marks must be between 0–100")
+    const val = Number(editMarks);
+    if (val < 0 || val > 100) return alert("Marks must be 0–100");
 
     setResults(prev =>
       prev.map(r =>
         r.id === selected.id ? { ...r, marks: val } : r
       )
-    )
-    setSelected(null)
-  }
+    );
+    setSelected(null);
+  };
 
   const handleAdd = (e) => {
-    e.preventDefault()
-    const form = e.target
+    e.preventDefault();
+    const form = e.target;
+
     const newEntry = {
       id: Date.now(),
       name: form.name.value,
       subject: form.subject.value,
       marks: Number(form.marks.value),
-    }
-    setResults(prev => [newEntry, ...prev])
-    form.reset()
-    setShowAdd(false)
-  }
+    };
 
-  /* ---------------- UI ---------------- */
+    setResults(prev => [newEntry, ...prev]);
+    form.reset();
+    setShowAdd(false);
+  };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 flex font-sans">
+    <div className="results-container">
 
-      {/* SIDEBAR */}
-      <aside className="w-64 bg-white/80 backdrop-blur border-r hidden md:flex flex-col">
-        <div className="p-6 font-black text-indigo-600 text-xl">
-          SmartCampus
+      {/* Header */}
+      <div className="header">
+        <div>
+          <h1>Student Results</h1>
+          <p>Manage and analyze examination performance</p>
         </div>
-        <nav className="px-4 space-y-1">
-          {["Dashboard", "Students", "Attendance", "Results"].map(item => (
-            <div
-              key={item}
-              className={`px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer
-              ${item === "Results"
-                ? "bg-indigo-100 text-indigo-700"
-                : "text-slate-500 hover:bg-slate-100"}`}
-            >
-              {item}
-            </div>
-          ))}
-        </nav>
-      </aside>
+        <button className="btn-primary" onClick={() => setShowAdd(true)}>
+          + Add Result
+        </button>
+      </div>
 
-      {/* MAIN */}
-      <main className="flex-1 p-8">
+      {/* Stats */}
+      <div className="stats-grid">
+        <Stat label="Total Students" value={stats.total} />
+        <Stat label="Passed" value={stats.passed} type="success" />
+        <Stat label="Failed" value={stats.failed} type="danger" />
+        <Stat label="Average Marks" value={stats.avg} />
+      </div>
 
-        {/* BREADCRUMB + ACTION */}
-        <div className="flex justify-between items-center mb-8">
-          <p className="text-sm text-slate-500">
-            Academics / Examination / Results
-          </p>
-          <button
-            onClick={() => setShowAdd(true)}
-            className="px-5 py-2.5 bg-indigo-600 text-white rounded-xl font-semibold shadow hover:bg-indigo-700 transition"
-          >
-            + Add Result
-          </button>
-        </div>
-
-        {/* STATS */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
-          <Stat label="Total Students" value={stats.total} color="indigo" />
-          <Stat label="Passed" value={stats.passed} color="emerald" />
-          <Stat label="Failed" value={stats.failed} color="rose" />
-          <Stat label="Average Marks" value={stats.avg} color="purple" />
-        </div>
-
-        {/* SEARCH */}
+      {/* Filters */}
+      <div className="filters">
         <input
-          placeholder="Search by student or subject..."
-          className="mb-6 w-full max-w-md px-4 py-3 rounded-xl bg-white shadow border outline-none focus:ring-2 focus:ring-indigo-400"
+          className="input"
+          placeholder="Search student or subject..."
           onChange={(e) => setSearchQuery(e.target.value)}
         />
 
-        {/* TABLE */}
-        <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
-          <table className="w-full">
-            <thead className="bg-slate-100 sticky top-0 z-10">
-              <tr className="text-xs uppercase tracking-wider text-slate-500">
-                <th className="px-6 py-4 text-left">Student</th>
-                <th className="px-6 py-4 text-left">Subject</th>
-                <th className="px-6 py-4 text-center">Marks</th>
-                <th className="px-6 py-4 text-center">Grade</th>
-                <th className="px-6 py-4 text-center">Status</th>
-                <th className="px-6 py-4 text-center">Actions</th>
+        <select
+          className="input"
+          onChange={(e) => setSubjectFilter(e.target.value)}
+        >
+          {subjects.map(s => (
+            <option key={s}>{s}</option>
+          ))}
+        </select>
+
+        <select
+          className="input"
+          onChange={(e) => setSortBy(e.target.value)}
+        >
+          <option value="none">Sort By</option>
+          <option value="marks">Marks</option>
+          <option value="name">Name</option>
+        </select>
+      </div>
+
+      {/* Table */}
+      <div className="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Subject</th>
+              <th>Marks</th>
+              <th>Grade</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filteredResults.map(r => (
+              <tr key={r.id}>
+                
+                {/* 🔥 Name column updated */}
+                <td className="student-name">{r.name}</td>
+
+                <td>{r.subject}</td>
+
+                <td>
+                  <strong>{r.marks}</strong>
+                  <div className="progress-bar">
+                    <div
+                      className={isPass(r.marks) ? "progress pass" : "progress fail"}
+                      style={{ width: `${r.marks}%` }}
+                    />
+                  </div>
+                </td>
+
+                <td>{grade(r.marks)}</td>
+
+                <td>
+                  <span className={isPass(r.marks) ? "badge pass" : "badge fail"}>
+                    {isPass(r.marks) ? "PASS" : "FAIL"}
+                  </span>
+                </td>
+
+                <td>
+                  <button
+                    className="btn-link"
+                    onClick={() => {
+                      setSelected(r);
+                      setEditMarks(r.marks);
+                    }}
+                  >
+                    Edit
+                  </button>
+
+                  <button
+                    className="btn-link danger"
+                    onClick={() => handleDelete(r.id)}
+                  >
+                    Delete
+                  </button>
+                </td>
+
               </tr>
-            </thead>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
-            <tbody className="divide-y">
-              {filteredResults.map(r => (
-                <tr key={r.id} className="hover:bg-indigo-50/40 transition">
-                  <td className="px-6 py-4 font-semibold">{r.name}</td>
-                  <td className="px-6 py-4 text-slate-500">{r.subject}</td>
-                  <td className="px-6 py-4 text-center font-bold">{r.marks}</td>
-                  <td className="px-6 py-4 text-center font-bold">{grade(r.marks)}</td>
-                  <td className="px-6 py-4 text-center">
-                    <span className={`px-3 py-1 rounded-full text-xs font-bold
-                      ${isPass(r.marks)
-                        ? "bg-emerald-100 text-emerald-700"
-                        : "bg-rose-100 text-rose-700"}`}>
-                      {isPass(r.marks) ? "PASS" : "FAIL"}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4 flex justify-center gap-2">
-                    <button
-                      onClick={() => { setSelected(r); setEditMarks(r.marks) }}
-                      className="px-3 py-1 rounded-lg text-indigo-600 hover:bg-indigo-100"
-                    >
-                      ✏️
-                    </button>
-                    <button
-                      onClick={() => handleDelete(r.id)}
-                      className="px-3 py-1 rounded-lg text-rose-600 hover:bg-rose-100"
-                    >
-                      🗑️
-                    </button>
-                  </td>
-                </tr>
-              ))}
-
-              {filteredResults.length === 0 && (
-                <tr>
-                  <td colSpan="6" className="text-center py-10 text-slate-400">
-                    No results found
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      </main>
-
-      {/* MODALS */}
+      {/* Edit Modal */}
       {selected && (
         <Modal title="Edit Marks" onClose={() => setSelected(null)}>
           <input
+            type="number"
             value={editMarks}
             onChange={(e) => setEditMarks(e.target.value)}
-            type="number"
-            className="w-full text-center text-2xl font-bold border rounded-xl p-4"
+            className="input"
           />
-          <button
-            onClick={handleSave}
-            className="w-full mt-4 py-3 bg-indigo-600 text-white rounded-xl font-bold"
-          >
+          <button className="btn-primary full" onClick={handleSave}>
             Save Changes
           </button>
         </Modal>
       )}
 
+      {/* Add Modal */}
       {showAdd && (
-        <Modal title="Add New Result" onClose={() => setShowAdd(false)}>
-          <form onSubmit={handleAdd} className="space-y-4">
+        <Modal title="Add Result" onClose={() => setShowAdd(false)}>
+          <form onSubmit={handleAdd}>
             <input name="name" required placeholder="Student Name" className="input" />
             <input name="subject" required placeholder="Subject" className="input" />
             <input name="marks" required type="number" placeholder="Marks" className="input" />
-            <button className="w-full py-3 bg-indigo-600 text-white rounded-xl font-bold">
-              Add Result
-            </button>
+            <button className="btn-primary full">Add Result</button>
           </form>
         </Modal>
       )}
+
     </div>
-  )
+  );
 }
 
-/* ---------- REUSABLE COMPONENTS ---------- */
-
-function Stat({ label, value, color }) {
-  const colors = {
-    indigo: "from-indigo-500 to-indigo-700",
-    emerald: "from-emerald-500 to-emerald-700",
-    rose: "from-rose-500 to-rose-700",
-    purple: "from-purple-500 to-purple-700",
-  }
+function Stat({ label, value, type }) {
   return (
-    <div className={`rounded-2xl p-6 text-white shadow bg-gradient-to-r ${colors[color]}`}>
-      <div className="text-xs uppercase opacity-80">{label}</div>
-      <div className="text-3xl font-bold mt-1">{value}</div>
+    <div className={`stat-card ${type || ""}`}>
+      <span>{label}</span>
+      <h2>{value}</h2>
     </div>
-  )
+  );
 }
 
 function Modal({ title, children, onClose }) {
   return (
-    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-      <div className="bg-white w-96 rounded-2xl p-6 shadow-xl">
-        <h3 className="font-bold text-lg mb-4">{title}</h3>
+    <div className="modal-overlay">
+      <div className="modal-box">
+        <h3>{title}</h3>
         {children}
-        <button onClick={onClose} className="mt-4 text-sm text-slate-400 w-full">
+        <button className="cancel-btn" onClick={onClose}>
           Cancel
         </button>
       </div>
     </div>
-  )
+  );
 }

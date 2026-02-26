@@ -1,4 +1,5 @@
 import { getStudentId } from "../../utils/auth";
+import "./ParentAttendance.css";
 
 export default function ParentAttendance() {
   const studentId = getStudentId();
@@ -22,128 +23,118 @@ export default function ParentAttendance() {
 
   if (!attendance) {
     return (
-      <div className="mt-16 ml-10 mr-10 text-red-400 text-sm text-center">
+      <div className="attendance-error">
         Attendance data not available
       </div>
     );
   }
 
-  /* ===== Pie chart math ===== */
-  const radius = 42;
+  /* ===== Circular Progress Math ===== */
+  const radius = 45;
   const circumference = 2 * Math.PI * radius;
-  const presentOffset =
+  const progressOffset =
     circumference - (attendance.present / 100) * circumference;
 
   return (
-    <div className="mt-16 ml-12 mr-12 max-w-5xl space-y-12">
+    <div className="attendance-container">
 
-      {/* ===== Page Title ===== */}
-      <h2 className="text-sm uppercase tracking-[0.3em] text-gray-500 text-center">
-        Attendance Summary
-      </h2>
+      <h2 className="attendance-title">Attendance Summary</h2>
 
-      {/* ===== COLOR SUMMARY CARDS ===== */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {/* ===== Summary Cards ===== */}
+      <div className="summary-grid">
         <SummaryCard
           title="Present"
           value={`${attendance.present}%`}
-          color="emerald"
+          type="present"
           icon="✅"
         />
         <SummaryCard
           title="Absent"
           value={`${attendance.absent}%`}
-          color="rose"
+          type="absent"
           icon="❌"
         />
         <SummaryCard
           title="Total Days"
           value={attendance.totalDays}
-          color="indigo"
+          type="total"
           icon="📅"
         />
       </div>
 
-      {/* ===== DETAILS + CHART ===== */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-14 items-center">
+      {/* ===== Details & Chart ===== */}
+      <div className="details-chart-grid">
 
-        {/* Left : Details */}
-        <div className="space-y-4">
+        {/* Details */}
+        <div className="attendance-details">
           <InfoRow icon="🆔" label="Student ID" value={studentId} />
           <InfoRow icon="⏱" label="Last Updated" value={attendance.lastUpdated} />
         </div>
 
-        {/* Right : Pie Chart */}
-        <div className="flex flex-col items-center">
-          <svg width="120" height="120" viewBox="0 0 120 120">
+        {/* Chart */}
+        <div className="attendance-chart">
+          <svg width="140" height="140" viewBox="0 0 140 140">
             <circle
-              cx="60"
-              cy="60"
+              cx="70"
+              cy="70"
               r={radius}
               fill="none"
               stroke="#1e293b"
-              strokeWidth="10"
+              strokeWidth="12"
             />
             <circle
-              cx="60"
-              cy="60"
+              cx="70"
+              cy="70"
               r={radius}
               fill="none"
               stroke="#10b981"
-              strokeWidth="10"
+              strokeWidth="12"
               strokeDasharray={circumference}
-              strokeDashoffset={presentOffset}
+              strokeDashoffset={progressOffset}
               strokeLinecap="round"
-              transform="rotate(-90 60 60)"
+              transform="rotate(-90 70 70)"
             />
           </svg>
 
-          <p className="mt-3 text-xl font-semibold text-emerald-400">
-            {attendance.present}%
-          </p>
-          <p className="text-xs text-gray-400">
-            Overall Attendance
-          </p>
+          <div className="chart-text">
+            <span className="chart-percentage">
+              {attendance.present}%
+            </span>
+            <span className="chart-label">
+              Overall Attendance
+            </span>
+          </div>
         </div>
+
       </div>
     </div>
   );
 }
 
-/* ================= SUMMARY CARD ================= */
+/* ===== Summary Card ===== */
 
-function SummaryCard({ title, value, color, icon }) {
-  const colors = {
-    emerald: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
-    rose: "bg-rose-500/10 text-rose-400 border-rose-500/30",
-    indigo: "bg-indigo-500/10 text-indigo-400 border-indigo-500/30",
-  };
-
+function SummaryCard({ title, value, type, icon }) {
   return (
-    <div
-      className={`border ${colors[color]} rounded-lg px-6 py-5 flex items-center justify-between`}
-    >
+    <div className={`summary-card ${type}`}>
       <div>
-        <p className="text-xs uppercase tracking-widest">{title}</p>
-        <p className="text-2xl font-bold mt-1">{value}</p>
+        <p className="card-title">{title}</p>
+        <p className="card-value">{value}</p>
       </div>
-      <div className="text-3xl">{icon}</div>
+      <div className="card-icon">{icon}</div>
     </div>
   );
 }
 
-/* ================= INFO ROW ================= */
+/* ===== Info Row ===== */
 
 function InfoRow({ icon, label, value }) {
   return (
-    <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-      <div className="flex items-center gap-3 text-gray-400">
+    <div className="info-row">
+      <div className="info-left">
         <span>{icon}</span>
         <span>{label}</span>
       </div>
-      <span className="font-medium text-gray-100">
-        {value}
-      </span>
+      <span className="info-value">{value}</span>
     </div>
   );
 }

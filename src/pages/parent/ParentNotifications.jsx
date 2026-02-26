@@ -1,3 +1,4 @@
+import "./ParentNotifications.css";
 import { getStudentId } from "../../utils/auth";
 
 export default function ParentNotifications() {
@@ -39,24 +40,24 @@ export default function ParentNotifications() {
   ];
 
   return (
-    <div className="mt-16 ml-12 mr-12 max-w-5xl space-y-10">
+    <div className="notifications-container">
 
-      {/* ===== Page Title ===== */}
-      <h2 className="text-sm uppercase tracking-[0.35em] text-gray-500 text-center">
+      <h2 className="page-title">
         Notifications Center
       </h2>
 
-      {/* ===== Notification List ===== */}
-      <div className="bg-slate-900 border border-slate-700 rounded-lg p-6 space-y-4">
+      <div className="notifications-box">
 
-        <SectionTitle title={`Notifications for Student ID: ${studentId}`} />
+        <SectionTitle
+          title={`Notifications for Student ID: ${studentId}`}
+        />
 
-        {notifications.map((note) => (
-          <NotificationCard key={note.id} data={note} />
-        ))}
-
-        {notifications.length === 0 && (
-          <p className="text-gray-400 text-sm text-center py-6">
+        {notifications.length > 0 ? (
+          notifications.map((note) => (
+            <NotificationCard key={note.id} data={note} />
+          ))
+        ) : (
+          <p className="empty-message">
             🎉 No new notifications
           </p>
         )}
@@ -68,40 +69,20 @@ export default function ParentNotifications() {
 /* ================= Helper Components ================= */
 
 function SectionTitle({ title }) {
-  return (
-    <h3 className="text-xs uppercase tracking-widest text-gray-400 border-b border-slate-700 pb-2 mb-4">
-      {title}
-    </h3>
-  );
+  return <h3 className="section-title">{title}</h3>;
 }
 
 function NotificationCard({ data }) {
-  const borderColor =
-    data.type === "success"
-      ? "border-emerald-500"
-      : data.type === "warning"
-      ? "border-yellow-500"
-      : data.type === "alert"
-      ? "border-indigo-500"
-      : "border-slate-600";
-
   return (
-    <div
-      className={`flex items-start gap-4 bg-slate-800 border-l-4 ${borderColor} rounded p-4 hover:bg-slate-700 transition`}
-    >
-      {/* Icon */}
-      <div className="text-2xl">{data.icon}</div>
+    <div className={`notification-card ${data.type}`}>
+      <div className="icon">{data.icon}</div>
 
-      {/* Content */}
-      <div className="flex-1">
-        <p className="text-gray-200 font-medium">{data.title}</p>
-        <p className="text-sm text-gray-400 mt-1">{data.message}</p>
+      <div className="content">
+        <p className="title">{data.title}</p>
+        <p className="message">{data.message}</p>
       </div>
 
-      {/* Time */}
-      <div className="text-xs text-gray-500 whitespace-nowrap">
-        {data.time}
-      </div>
+      <div className="time">{data.time}</div>
     </div>
   );
 }

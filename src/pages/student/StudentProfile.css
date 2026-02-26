@@ -1,0 +1,103 @@
+/* ===== Main Container ===== */
+.student-profile-container {
+  max-width: 1100px;
+  margin: 80px auto 40px;
+  padding: 0 20px;
+  font-family: "Segoe UI", sans-serif;
+  color: #e2e8f0;
+}
+
+/* ===== Page Title ===== */
+.profile-page-title {
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 50px;
+}
+
+/* ===== Grid Layout ===== */
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 30px;
+}
+
+/* ===== Card ===== */
+.profile-card {
+  background-color: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 25px 30px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ===== Section Title ===== */
+.section-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #64748b;
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #1e293b;
+}
+
+/* ===== Profile Row ===== */
+.profile-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #1e293b;
+}
+
+.profile-row:last-child {
+  border-bottom: none;
+}
+
+/* Left Section */
+.profile-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-icon {
+  font-size: 16px;
+}
+
+.profile-label {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* Right Value */
+.profile-value {
+  font-weight: 500;
+  font-size: 14px;
+  color: #f1f5f9;
+}
+
+/* Highlight Status */
+.profile-value.highlight {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .student-profile-container {
+    margin-top: 40px;
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}

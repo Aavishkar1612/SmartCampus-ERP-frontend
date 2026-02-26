@@ -1,59 +1,100 @@
-import { useState } from "react"
+import { useState, useRef, useEffect } from "react"
+import "./TeacherMessages.css"
 
 export default function TeacherMessages() {
   const [messages, setMessages] = useState([
-    { sender: "parent", text: "How is my child's performance?" },
-    { sender: "teacher", text: "Your child is doing well in maths." },
+    {
+      id: 1,
+      sender: "parent",
+      text: "How is my child's performance?",
+      time: new Date().toLocaleTimeString(),
+    },
+    {
+      id: 2,
+      sender: "teacher",
+      text: "Your child is doing well in maths.",
+      time: new Date().toLocaleTimeString(),
+    },
   ])
 
   const [newMessage, setNewMessage] = useState("")
+  const [sender, setSender] = useState("teacher")
+
+  const chatEndRef = useRef(null)
+
+  // Auto scroll
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: "smooth" })
+  }, [messages])
 
   const sendMessage = () => {
     if (!newMessage.trim()) return
 
-    setMessages([...messages, { sender: "teacher", text: newMessage }])
+    const messageObj = {
+      id: Date.now(),
+      sender,
+      text: newMessage,
+      time: new Date().toLocaleTimeString(),
+    }
+
+    setMessages([...messages, messageObj])
     setNewMessage("")
   }
 
-  return (
-    <div className="p-6 flex flex-col h-[80vh]">
-      <h1 className="text-2xl font-bold mb-4">Parent Communication</h1>
+  const deleteMessage = (id) => {
+    setMessages(messages.filter((msg) => msg.id !== id))
+  }
 
-      <div className="flex-1 overflow-y-auto border p-4 mb-4 rounded">
-        {messages.map((msg, index) => (
-          <div
-            key={index}
-            className={`mb-3 ${
-              msg.sender === "teacher" ? "text-right" : "text-left"
-            }`}
-          >
-            <span
-              className={`inline-block px-4 py-2 rounded ${
-                msg.sender === "teacher"
-                  ? "bg-blue-500 text-white"
-                  : "bg-gray-200"
-              }`}
-            >
-              {msg.text}
-            </span>
-          </div>
-        ))}
+  return (
+    <div className="chat-container">
+
+      <div className="chat-header">
+        <h1>Parent Communication</h1>
+        <span>Total Messages: {messages.length}</span>
       </div>
 
-      <div className="flex">
+      <div className="chat-box">
+        {messages.map((msg) => (
+          <div
+            key={msg.id}
+            className={`message ${msg.sender === "teacher" ? "right" : "left"}`}
+          >
+            <div className="message-bubble">
+              <p>{msg.text}</p>
+              <small>{msg.time}</small>
+            </div>
+
+            <button
+              className="delete-btn"
+              onClick={() => deleteMessage(msg.id)}
+            >
+              ✖
+            </button>
+          </div>
+        ))}
+        <div ref={chatEndRef}></div>
+      </div>
+
+      <div className="chat-controls">
+
+        <select
+          value={sender}
+          onChange={(e) => setSender(e.target.value)}
+          className="sender-select"
+        >
+          <option value="teacher">Teacher</option>
+          <option value="parent">Parent</option>
+        </select>
+
         <input
           type="text"
           value={newMessage}
           onChange={(e) => setNewMessage(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && sendMessage()}
           placeholder="Type your message..."
-          className="flex-1 border p-2 rounded-l"
         />
-        <button
-          onClick={sendMessage}
-          className="bg-blue-600 text-white px-4 rounded-r"
-        >
-          Send
-        </button>
+
+        <button onClick={sendMessage}>Send</button>
       </div>
     </div>
   )

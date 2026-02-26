@@ -2,6 +2,7 @@ import { useState, useCallback, memo, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { Sparkles } from "lucide-react";
+import "./Login.css";
 
 /* -------------------------------------------------------------------------- */
 /*                                ROLE CONFIG                                 */
@@ -13,21 +14,18 @@ const ROLE_CONFIG = Object.freeze({
     description:
       "Governance, system configuration, and institutional oversight",
     buttonText: "Enter Administrator Portal",
-    activeBg: "from-indigo-700 to-indigo-900",
   },
   teacher: {
     label: "Faculty",
     description:
       "Academic delivery, assessment, and student mentorship",
     buttonText: "Enter Faculty Portal",
-    activeBg: "from-blue-700 to-blue-900",
   },
   parent: {
     label: "Parent / Guardian",
     description:
       "Student progress monitoring and official communication",
     buttonText: "Enter Parent Portal",
-    activeBg: "from-sky-700 to-sky-900",
   },
 });
 
@@ -42,36 +40,16 @@ const RoleCard = memo(function RoleCard({ id, activeRole, onSelect }) {
   const config = ROLE_CONFIG[id];
 
   return (
-    <button
-      type="button"
-      onClick={() => onSelect(id)}
-      aria-pressed={isActive}
-      className={`
-        w-full px-10 py-9 rounded-2xl border text-center
-        transition-all duration-300 focus:outline-none
-        ${
-          isActive
-            ? `bg-gradient-to-br ${config.activeBg} text-white border-transparent shadow-2xl scale-105`
-            : "bg-white dark:bg-slate-800 border-gray-300 dark:border-slate-700 shadow-md hover:shadow-2xl hover:border-indigo-500 hover:-translate-y-1"
-        }
-      `}
-    >
-      <h3
-        className={`text-xl font-semibold tracking-wide ${
-          isActive ? "text-white" : "text-gray-900 dark:text-gray-100"
-        }`}
+    <div className="col-md-4 mb-4">
+      <button
+        type="button"
+        onClick={() => onSelect(id)}
+        className={`role-card ${isActive ? "active-role" : ""}`}
       >
-        {config.label}
-      </h3>
-
-      <p
-        className={`text-sm mt-4 leading-relaxed ${
-          isActive ? "text-indigo-100" : "text-gray-600 dark:text-gray-400"
-        }`}
-      >
-        {config.description}
-      </p>
-    </button>
+        <h5 className="role-title">{config.label}</h5>
+        <p className="role-description">{config.description}</p>
+      </button>
+    </div>
   );
 });
 
@@ -130,26 +108,23 @@ export default function Login() {
   }, [login, navigate, role, email, password]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-900 via-indigo-800 to-slate-900 p-6">
-      <div className="min-h-full border-4 border-indigo-300/70 rounded-3xl flex items-center justify-center">
+    <div className="login-page">
+      <div className="container">
+        <div className="login-card">
 
-        <div className="bg-white/95 rounded-3xl shadow-2xl px-10 md:px-20 py-16 max-w-7xl w-full text-center">
-
-          {/* BRAND */}
-          <header className="mb-16">
-            <div className="flex justify-center mb-5 text-indigo-700">
-              <Sparkles size={26} />
+          {/* HEADER */}
+          <div className="text-center mb-5">
+            <div className="icon-wrapper mb-3">
+              <Sparkles size={28} />
             </div>
-            <h1 className="text-5xl font-extrabold text-gray-900">
-              SmartCampus ERP
-            </h1>
-            <p className="text-gray-600 mt-5 text-lg">
+            <h1 className="brand-title">SmartCampus ERP</h1>
+            <p className="brand-subtitle">
               Intelligent Academic Infrastructure for Modern Institutions
             </p>
-          </header>
+          </div>
 
           {/* ROLE SELECTION */}
-          <section className="grid grid-cols-1 lg:grid-cols-3 gap-y-20 lg:gap-x-12 mb-20">
+          <div className="row justify-content-center mb-5">
             {ROLE_KEYS.map((id) => (
               <RoleCard
                 key={id}
@@ -158,44 +133,45 @@ export default function Login() {
                 onSelect={setRole}
               />
             ))}
-          </section>
-
-          {/* CREDENTIALS */}
-          <div className="max-w-md mx-auto mb-10 space-y-5">
-            <input
-              type="email"
-              placeholder="Institutional Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-5 py-3 rounded-xl border focus:ring-2 focus:ring-indigo-500"
-            />
-
-            <input
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-5 py-3 rounded-xl border focus:ring-2 focus:ring-indigo-500"
-            />
-
-            {error && (
-              <p className="text-red-500 text-sm text-center">{error}</p>
-            )}
           </div>
 
-          {/* ACTION */}
-          <button
-            onClick={handleLogin}
-            className="px-24 py-4 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-semibold text-lg shadow-xl hover:scale-105 transition-all"
-          >
-            {ROLE_CONFIG[role].buttonText}
-          </button>
+          {/* LOGIN FORM */}
+          <div className="row justify-content-center">
+            <div className="col-md-6">
+              <input
+                type="email"
+                className="form-control form-control-lg mb-3"
+                placeholder="Institutional Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
 
-          <footer className="mt-14">
-            <p className="text-sm text-gray-400">
-              AI-powered • Secure • Enterprise-grade Academic Platform
-            </p>
-          </footer>
+              <input
+                type="password"
+                className="form-control form-control-lg mb-3"
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+
+              {error && (
+                <div className="alert alert-danger text-center py-2">
+                  {error}
+                </div>
+              )}
+
+              <button
+                onClick={handleLogin}
+                className="btn btn-success btn-lg w-100 login-btn"
+              >
+                {ROLE_CONFIG[role].buttonText}
+              </button>
+            </div>
+          </div>
+
+          <div className="text-center mt-5 footer-text">
+            AI-powered • Secure • Enterprise-grade Academic Platform
+          </div>
 
         </div>
       </div>

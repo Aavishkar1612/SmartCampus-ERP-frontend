@@ -1,0 +1,129 @@
+/* ===== Container ===== */
+.report-container {
+  padding: 40px;
+  background: #f4f6fb;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #1e293b;
+}
+
+.report-title {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 30px;
+}
+
+/* ===== Summary Cards ===== */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.summary-card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+.summary-card span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.summary-card h2 {
+  margin-top: 8px;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.summary-card.success {
+  border-left: 6px solid #16a34a;
+}
+
+.summary-card.danger {
+  border-left: 6px solid #dc2626;
+}
+
+/* ===== Table ===== */
+.table-wrapper {
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #1e3a8a;
+  color: white;
+}
+
+th, td {
+  padding: 14px;
+  text-align: center;
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+
+tbody tr {
+  border-top: 1px solid #e5e7eb;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* ===== Progress Bar ===== */
+.progress-bar {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 6px;
+  margin-bottom: 5px;
+}
+
+.progress {
+  height: 8px;
+  background: #2563eb;
+  border-radius: 6px;
+}
+
+.percent-text {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ===== Status Badge ===== */
+.badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+}
+
+.badge.excellent {
+  background: #16a34a;
+}
+
+.badge.good {
+  background: #2563eb;
+}
+
+.badge.average {
+  background: #f59e0b;
+}
+
+.badge.poor {
+  background: #dc2626;
+}

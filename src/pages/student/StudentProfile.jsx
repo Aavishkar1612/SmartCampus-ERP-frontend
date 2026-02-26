@@ -1,3 +1,5 @@
+import "./StudentProfile.css";
+
 export default function StudentProfile() {
   const student = {
     name: "Aarav Patil",
@@ -10,17 +12,15 @@ export default function StudentProfile() {
   };
 
   return (
-    <div className="mt-16 ml-12 mr-12 max-w-5xl">
-      
-      {/* ===== Title ===== */}
-      <h2 className="text-sm uppercase tracking-[0.35em] text-gray-500 text-center mb-12">
-        Student Profile
-      </h2>
+    <div className="student-profile-container">
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+      {/* ===== Page Title ===== */}
+      <h2 className="profile-page-title">Student Profile</h2>
+
+      <div className="profile-grid">
 
         {/* ===== Student Info Card ===== */}
-        <div className="bg-slate-900 border border-slate-700 rounded-lg p-6 space-y-4">
+        <div className="profile-card">
           <SectionTitle title="Student Information" />
 
           <ProfileRow icon="🧑‍🎓" label="Student Name" value={student.name} />
@@ -31,12 +31,12 @@ export default function StudentProfile() {
             icon="🟢"
             label="Status"
             value={student.status}
-            valueColor="text-emerald-400"
+            highlight
           />
         </div>
 
         {/* ===== Parent Info Card ===== */}
-        <div className="bg-slate-900 border border-slate-700 rounded-lg p-6 space-y-4">
+        <div className="profile-card">
           <SectionTitle title="Parent Information" />
 
           <ProfileRow icon="👨‍👩‍👦" label="Parent Name" value={student.parent} />
@@ -49,24 +49,20 @@ export default function StudentProfile() {
   );
 }
 
-/* ================= Reusable Components ================= */
+/* ===== Reusable Components ===== */
 
 function SectionTitle({ title }) {
-  return (
-    <h3 className="text-xs uppercase tracking-widest text-gray-400 border-b border-slate-700 pb-2 mb-4">
-      {title}
-    </h3>
-  );
+  return <h3 className="section-title">{title}</h3>;
 }
 
-function ProfileRow({ icon, label, value, valueColor = "text-gray-100" }) {
+function ProfileRow({ icon, label, value, highlight }) {
   return (
-    <div className="flex items-center justify-between border-b border-slate-800 pb-2 last:border-none">
-      <div className="flex items-center gap-3 text-gray-400">
-        <span className="text-base">{icon}</span>
-        <span>{label}</span>
+    <div className="profile-row">
+      <div className="profile-left">
+        <span className="profile-icon">{icon}</span>
+        <span className="profile-label">{label}</span>
       </div>
-      <span className={`font-medium ${valueColor}`}>
+      <span className={`profile-value ${highlight ? "highlight" : ""}`}>
         {value}
       </span>
     </div>

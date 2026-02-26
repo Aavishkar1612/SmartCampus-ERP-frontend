@@ -1,0 +1,158 @@
+/* ===== Main Container ===== */
+.attendance-container {
+  padding: 40px;
+  background: #f4f6fb;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #1e293b;
+}
+
+/* ===== Title ===== */
+.page-title {
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 25px;
+}
+
+/* ===== Controls ===== */
+.controls-box {
+  display: flex;
+  gap: 15px;
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  margin-bottom: 30px;
+}
+
+.input {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 14px;
+  min-width: 180px;
+}
+
+/* ===== Table ===== */
+.table-wrapper {
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #e2e8f0;
+}
+
+th {
+  padding: 14px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+td {
+  padding: 14px;
+  border-top: 1px solid #e5e7eb;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* ===== Status Buttons ===== */
+.status-cell {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.present {
+  background: #e2e8f0;
+}
+
+.absent {
+  background: #e2e8f0;
+}
+
+.present.active {
+  background: #16a34a;
+  color: white;
+}
+
+.absent.active {
+  background: #dc2626;
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* ===== Summary ===== */
+.summary {
+  margin-top: 20px;
+  font-weight: 700;
+  display: flex;
+  gap: 25px;
+}
+
+.present-text {
+  color: #16a34a;
+}
+
+.absent-text {
+  color: #dc2626;
+}
+
+/* ===== Action Buttons ===== */
+.action-buttons {
+  margin-top: 25px;
+  display: flex;
+  gap: 15px;
+}
+
+.save-btn {
+  background: #2563eb;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.save-btn:hover {
+  background: #1d4ed8;
+}
+
+.reset-btn {
+  background: #64748b;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.reset-btn:hover {
+  background: #475569;
+}

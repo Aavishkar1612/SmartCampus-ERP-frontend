@@ -1,0 +1,43 @@
+.add-student-wrapper {
+  max-width: 600px;
+  margin: 40px auto;
+}
+
+.add-student-card {
+  border-radius: 16px;
+  padding: 30px;
+  border: none;
+}
+
+/* HEADER */
+.card-header-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.icon-box {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* STUDENT ID PREVIEW */
+.id-preview {
+  background: #f8f9fa;
+  border: 1px dashed #ced4da;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.id-code {
+  font-family: monospace;
+  font-size: 1rem;
+  color: #212529;
+  margin-top: 5px;
+  letter-spacing: 1px;
+}

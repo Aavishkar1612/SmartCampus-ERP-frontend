@@ -1,4 +1,5 @@
-import { useState } from "react"
+import { useState } from "react";
+import "./Elearning.css";
 
 const materials = [
   {
@@ -7,7 +8,7 @@ const materials = [
     title: "Python Programming – Introduction",
     type: "Video",
     teacher: "CodeWithHarry",
-    videoId: "rfscVS0vtbw", // YouTube video ID
+    videoId: "rfscVS0vtbw",
   },
   {
     id: 2,
@@ -31,39 +32,34 @@ const materials = [
     type: "Notes",
     teacher: "Mr. Deshmukh",
   },
-]
+];
 
 export default function Elearning() {
-  const [subjectFilter, setSubjectFilter] = useState("All")
-  const [typeFilter, setTypeFilter] = useState("All")
+  const [subjectFilter, setSubjectFilter] = useState("All");
+  const [typeFilter, setTypeFilter] = useState("All");
 
-  const subjects = ["All", ...new Set(materials.map(m => m.subject))]
-  const types = ["All", "PDF", "Video", "Notes"]
+  const subjects = ["All", ...new Set(materials.map((m) => m.subject))];
+  const types = ["All", "PDF", "Video", "Notes"];
 
-  const filteredMaterials = materials.filter(m =>
-    (subjectFilter === "All" || m.subject === subjectFilter) &&
-    (typeFilter === "All" || m.type === typeFilter)
-  )
+  const filteredMaterials = materials.filter(
+    (m) =>
+      (subjectFilter === "All" || m.subject === subjectFilter) &&
+      (typeFilter === "All" || m.type === typeFilter)
+  );
 
   return (
-    <div className="p-6 bg-slate-100 min-h-screen">
-
+    <div className="elearning-container">
       {/* HEADER */}
-      <div className="mb-6">
-        <h1 className="text-2xl font-semibold text-slate-800">
-          E-Learning Resources
-        </h1>
-        <p className="text-sm text-slate-500">
-          Digital lectures, notes & study materials for students
-        </p>
+      <div className="elearning-header">
+        <h1>E-Learning Resources</h1>
+        <p>Digital lectures, notes & study materials for students</p>
       </div>
 
       {/* FILTERS */}
-      <div className="bg-white p-4 rounded-xl border border-slate-200 mb-6 flex gap-4 flex-wrap">
+      <div className="elearning-filters">
         <select
           value={subjectFilter}
           onChange={(e) => setSubjectFilter(e.target.value)}
-          className="border rounded-md px-3 py-2 text-sm"
         >
           {subjects.map((s, i) => (
             <option key={i}>{s}</option>
@@ -73,7 +69,6 @@ export default function Elearning() {
         <select
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value)}
-          className="border rounded-md px-3 py-2 text-sm"
         >
           {types.map((t, i) => (
             <option key={i}>{t}</option>
@@ -81,62 +76,54 @@ export default function Elearning() {
         </select>
       </div>
 
-      {/* CONTENT */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-        {filteredMaterials.map((m) => (
-          <div
-            key={m.id}
-            className="bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-md transition"
-          >
-            {/* VIDEO PREVIEW */}
-            {m.type === "Video" && m.videoId && (
-              <div className="aspect-video bg-black">
-                <iframe
-                  className="w-full h-full"
-                  src={`https://www.youtube.com/embed/${m.videoId}`}
-                  title={m.title}
-                  allowFullScreen
-                />
-              </div>
-            )}
+      {/* CONTENT GRID */}
+      <div className="materials-grid">
+        {filteredMaterials.length === 0 ? (
+          <div className="empty-state">
+            No materials found for selected filters.
+          </div>
+        ) : (
+          filteredMaterials.map((m) => (
+            <div key={m.id} className="material-card">
+              {m.type === "Video" && m.videoId && (
+                <div className="video-wrapper">
+                  <iframe
+                    src={`https://www.youtube.com/embed/${m.videoId}`}
+                    title={m.title}
+                    allowFullScreen
+                  />
+                </div>
+              )}
 
-            {/* CARD BODY */}
-            <div className="p-5">
-              <h3 className="font-semibold text-slate-800">
-                {m.title}
-              </h3>
+              <div className="card-body">
+                <h3>{m.title}</h3>
+                <p className="subject">Subject: {m.subject}</p>
+                <p className="teacher">
+                  Instructor: <span>{m.teacher}</span>
+                </p>
 
-              <p className="text-sm text-slate-500 mb-1">
-                Subject: {m.subject}
-              </p>
-
-              <p className="text-sm text-slate-500 mb-4">
-                Instructor: <span className="font-medium">{m.teacher}</span>
-              </p>
-
-              <div className="flex justify-between items-center">
-                <span
-                  className={`text-xs px-3 py-1 rounded-full font-medium
-                    ${
+                <div className="card-footer">
+                  <span
+                    className={
                       m.type === "PDF"
-                        ? "bg-red-100 text-red-600"
+                        ? "badge badge-pdf"
                         : m.type === "Video"
-                        ? "bg-blue-100 text-blue-600"
-                        : "bg-green-100 text-green-600"
+                        ? "badge badge-video"
+                        : "badge badge-notes"
                     }
-                  `}
-                >
-                  {m.type}
-                </span>
+                  >
+                    {m.type}
+                  </span>
 
-                <button className="text-sm px-4 py-1.5 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">
-                  {m.type === "Video" ? "Watch" : "Open"}
-                </button>
+                  <button className="btn-action">
+                    {m.type === "Video" ? "Watch" : "Open"}
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))
+        )}
       </div>
     </div>
-  )
+  );
 }

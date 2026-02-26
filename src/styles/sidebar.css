@@ -1,0 +1,32 @@
+.sidebar {
+
+  width: 250px;
+  height: 100vh;
+
+  background: var(--sidebar);
+  color: white;
+
+  position: fixed;
+}
+
+.sidebar h2 {
+
+  padding: 20px;
+  text-align: center;
+}
+
+.sidebar ul {
+
+  list-style: none;
+}
+
+.sidebar ul li {
+
+  padding: 15px 20px;
+  cursor: pointer;
+}
+
+.sidebar ul li:hover {
+
+  background: var(--primary);
+}

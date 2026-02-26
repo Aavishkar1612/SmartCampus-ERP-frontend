@@ -1,0 +1,67 @@
+/* Sidebar Container */
+.parent-sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #065f46, #064e3b);
+  color: #ffffff;
+  padding: 25px 20px;
+  font-family: "Segoe UI", sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.sidebar-header {
+  margin-bottom: 30px;
+}
+
+.sidebar-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Menu */
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Menu Item */
+.menu-item {
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  text-decoration: none;
+  color: #d1fae5;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  display: block;
+}
+
+/* Hover */
+.menu-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+/* Active */
+.menu-item.active {
+  background: #10b981;
+  color: #ffffff;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive (optional) */
+@media (max-width: 768px) {
+  .parent-sidebar {
+    width: 220px;
+    padding: 20px 15px;
+  }
+
+  .menu-item {
+    font-size: 13px;
+  }
+}

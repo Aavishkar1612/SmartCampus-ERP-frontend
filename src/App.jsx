@@ -34,7 +34,6 @@ import TeacherResults from "./pages/teacher/TeacherResults"
 import TeacherNotifications from "./pages/teacher/TeacherNotifications"
 import TeacherMessages from "./pages/teacher/TeacherMessages"
 import MonthlyAttendanceReport from "./pages/teacher/MonthlyAttendanceReport"
-import AbsenteeNotification from "./pages/teacher/AbsenteeNotification"
 import TeacherElearning from "./pages/teacher/TeacherElearning"
 import TeacherTimetable from "./pages/teacher/TeacherTimetable"
 import OnlineExam from "./pages/teacher/OnlineExam"
@@ -88,7 +87,6 @@ export default function App() {
         <Route index element={<TeacherDashboard />} />
         <Route path="attendance" element={<TeacherAttendance />} />
         <Route path="attendance-report" element={<MonthlyAttendanceReport />} />
-        <Route path="absentee-alerts" element={<AbsenteeNotification />} />
         <Route path="assignments" element={<TeacherAssignments />} />
         <Route path="results" element={<TeacherResults />} />
         <Route path="notifications" element={<TeacherNotifications />} />

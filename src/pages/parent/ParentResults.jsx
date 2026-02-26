@@ -1,4 +1,5 @@
 import { getStudentId } from "../../utils/auth";
+import "./ParentResults.css";
 
 export default function ParentResults() {
   const studentId = getStudentId();
@@ -30,51 +31,44 @@ export default function ParentResults() {
       : "Fail";
 
   return (
-    <div className="mt-16 ml-12 mr-12 max-w-6xl space-y-16">
+    <div className="results-container">
 
-      {/* ===== CEREMONIAL HEADER ===== */}
-      <div className="text-center space-y-4">
-        <p className="text-xs uppercase tracking-[0.45em] text-gray-500">
-          Academic Examination Board
-        </p>
-        <h2 className="text-3xl font-serif font-semibold text-white">
-          Statement of Results
-        </h2>
-        <p className="text-sm text-gray-400">
+      {/* ===== Header ===== */}
+      <div className="results-header">
+        <p className="board-title">Academic Examination Board</p>
+        <h2 className="main-title">Statement of Results</h2>
+        <p className="subtitle">
           This document certifies the academic performance of the student
         </p>
       </div>
 
-      {/* ===== HONOUR SUMMARY ===== */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-
+      {/* ===== Honor Summary ===== */}
+      <div className="honor-grid">
         <HonorCard
           title="Overall Percentage"
           value={`${percentage}%`}
           icon="🏅"
-          color="emerald"
+          type="emerald"
         />
-
         <HonorCard
           title="Final Classification"
           value={grade}
           icon="🎓"
-          color="indigo"
+          type="indigo"
         />
-
         <HonorCard
           title="Student ID"
           value={studentId}
           icon="🆔"
-          color="amber"
+          type="amber"
         />
       </div>
 
-      {/* ===== SUBJECT RESULTS ===== */}
-      <div className="space-y-6">
+      {/* ===== Subject Results ===== */}
+      <div className="subject-section">
         <SectionTitle title="Subject-wise Evaluation" />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="subject-grid">
           {subjects.map(([subject, marks]) => (
             <ResultTile
               key={subject}
@@ -85,39 +79,27 @@ export default function ParentResults() {
         </div>
       </div>
 
-      {/* ===== FOOTER NOTE ===== */}
-      <div className="text-center text-xs text-gray-500 italic pt-8 border-t border-slate-800">
+      {/* ===== Footer ===== */}
+      <div className="results-footer">
         Issued under the authority of the Academic Council • Confidential Document
       </div>
     </div>
   );
 }
 
-/* ================= HONOUR CARD ================= */
+/* ===== Honor Card ===== */
 
-function HonorCard({ title, value, icon, color }) {
-  const colors = {
-    emerald: "border-emerald-500/30 text-emerald-400",
-    indigo: "border-indigo-500/30 text-indigo-400",
-    amber: "border-amber-500/30 text-amber-400",
-  };
-
+function HonorCard({ title, value, icon, type }) {
   return (
-    <div
-      className={`border ${colors[color]} rounded-xl p-6 flex flex-col items-center justify-center space-y-3 bg-gradient-to-b from-slate-900 to-slate-800`}
-    >
-      <span className="text-4xl">{icon}</span>
-      <p className="text-xs uppercase tracking-widest text-gray-400">
-        {title}
-      </p>
-      <p className="text-2xl font-semibold text-white text-center">
-        {value}
-      </p>
+    <div className={`honor-card ${type}`}>
+      <span className="honor-icon">{icon}</span>
+      <p className="honor-title">{title}</p>
+      <p className="honor-value">{value}</p>
     </div>
   );
 }
 
-/* ================= RESULT TILE ================= */
+/* ===== Result Tile ===== */
 
 function ResultTile({ subject, marks }) {
   const status =
@@ -129,47 +111,38 @@ function ResultTile({ subject, marks }) {
       ? "Pass"
       : "Fail";
 
-  const barColor =
+  const type =
     marks >= 85
-      ? "bg-emerald-500"
+      ? "emerald"
       : marks >= 70
-      ? "bg-indigo-500"
+      ? "indigo"
       : marks >= 50
-      ? "bg-yellow-500"
-      : "bg-red-500";
+      ? "yellow"
+      : "red";
 
   return (
-    <div className="border border-slate-700 rounded-lg p-5 space-y-4 bg-slate-900 hover:border-slate-500 transition">
-      <p className="text-sm text-gray-300 font-medium">
-        {subject}
-      </p>
+    <div className="result-tile">
+      <p className="subject-name">{subject}</p>
 
-      <p className="text-3xl font-bold text-white">
+      <p className="marks">
         {marks}
-        <span className="text-sm text-gray-400"> / 100</span>
+        <span className="out-of"> / 100</span>
       </p>
 
-      {/* Progress Bar */}
-      <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+      <div className="progress-bar">
         <div
-          className={`${barColor} h-full rounded-full transition-all`}
+          className={`progress-fill ${type}`}
           style={{ width: `${marks}%` }}
-        />
+        ></div>
       </div>
 
-      <p className="text-xs uppercase tracking-widest text-gray-400">
-        {status}
-      </p>
+      <p className="status">{status}</p>
     </div>
   );
 }
 
-/* ================= SECTION TITLE ================= */
+/* ===== Section Title ===== */
 
 function SectionTitle({ title }) {
-  return (
-    <h3 className="text-xs uppercase tracking-[0.3em] text-gray-400 border-b border-slate-700 pb-3">
-      {title}
-    </h3>
-  );
+  return <h3 className="section-title">{title}</h3>;
 }

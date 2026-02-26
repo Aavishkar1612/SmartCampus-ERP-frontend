@@ -1,143 +1,152 @@
-import { useEffect, useState } from "react"
-import { getStudents } from "../../api/student.service"
+import { useEffect, useState } from "react";
+import { getStudents } from "../../api/student.service";
+import "./Students.css"; 
 
 export default function Students() {
-  const [students, setStudents] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
+  const [students, setStudents] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // Add Student Form State
-  const [name, setName] = useState("")
-  const [studentClass, setStudentClass] = useState("")
-  const [status, setStatus] = useState("Active")
+  const [form, setForm] = useState({
+    name: "",
+    class: "",
+    status: "Active",
+  });
 
+  const [formError, setFormError] = useState("");
+
+  /* ================= FETCH STUDENTS ================= */
   useEffect(() => {
-    let isMounted = true
-
     const fetchStudents = async () => {
       try {
-        const data = await getStudents()
-        if (isMounted) setStudents(data || [])
+        setLoading(true);
+        const data = await getStudents();
+        setStudents(data || []);
       } catch (err) {
-        console.error(err)
-        if (isMounted) setError("Failed to load students")
+        console.error(err);
+        setError("Failed to load students");
       } finally {
-        if (isMounted) setLoading(false)
+        setLoading(false);
       }
+    };
+
+    fetchStudents();
+  }, []);
+
+  /* ================= HANDLE CHANGE ================= */
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  /* ================= ADD STUDENT ================= */
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setFormError("");
+
+    if (!form.name.trim() || !form.class.trim()) {
+      setFormError("Name and Class are required.");
+      return;
     }
-
-    fetchStudents()
-    return () => (isMounted = false)
-  }, [])
-
-  const handleAddStudent = () => {
-    if (!name.trim() || !studentClass.trim()) return
 
     const newStudent = {
-      id: Date.now(), // frontend-safe unique id
-      name,
-      class: studentClass,
-      status
-    }
+      id: Date.now(),
+      name: form.name.trim(),
+      class: form.class.trim(),
+      status: form.status,
+    };
 
-    setStudents((prev) => [newStudent, ...prev])
-    setName("")
-    setStudentClass("")
-    setStatus("Active")
-  }
+    setStudents((prev) => [newStudent, ...prev]);
+
+    setForm({
+      name: "",
+      class: "",
+      status: "Active",
+    });
+  };
 
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold tracking-tight">
-          Student Management
-        </h1>
-        <span className="text-sm text-gray-500">
-          Total: {students.length}
-        </span>
+    <div className="students-container">
+      {/* HEADER */}
+      <div className="students-header">
+        <h1>Student Management</h1>
+        <span>Total: {students.length}</span>
       </div>
 
-      {/* Add Student Card */}
-      <div className="bg-white rounded-xl shadow p-6">
-        <h2 className="text-lg font-semibold mb-4">
-          Add New Student
-        </h2>
+      {/* ADD STUDENT CARD */}
+      <div className="students-card">
+        <h2>Add New Student</h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <form onSubmit={handleSubmit} className="students-form">
           <input
             type="text"
+            name="name"
             placeholder="Student Name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            value={form.name}
+            onChange={handleChange}
           />
 
           <input
             type="text"
+            name="class"
             placeholder="Class"
-            value={studentClass}
-            onChange={(e) => setStudentClass(e.target.value)}
-            className="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            value={form.class}
+            onChange={handleChange}
           />
 
           <select
-            value={status}
-            onChange={(e) => setStatus(e.target.value)}
-            className="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            name="status"
+            value={form.status}
+            onChange={handleChange}
           >
             <option>Active</option>
             <option>Inactive</option>
           </select>
 
           <button
-            onClick={handleAddStudent}
-            className="bg-blue-600 text-white rounded-lg px-4 py-2 font-semibold hover:bg-blue-700 transition"
+            type="submit"
+            disabled={!form.name.trim() || !form.class.trim()}
           >
             Add Student
           </button>
-        </div>
+        </form>
+
+        {formError && (
+          <p className="form-error">{formError}</p>
+        )}
       </div>
 
-      {/* Students Table */}
-      <div className="bg-white rounded-xl shadow overflow-hidden">
-        {loading && (
-          <div className="p-6 text-center text-gray-500">
-            Loading students...
-          </div>
+      {/* STUDENTS TABLE */}
+      <div className="students-card">
+        {loading && <div className="state-msg">Loading students...</div>}
+        {error && <div className="state-error">{error}</div>}
+
+        {!loading && !error && students.length === 0 && (
+          <div className="state-msg">No students found.</div>
         )}
 
-        {error && (
-          <div className="p-6 text-center text-red-500">
-            {error}
-          </div>
-        )}
-
-        {!loading && !error && (
-          <table className="w-full text-left">
-            <thead className="bg-gray-100 text-sm uppercase text-gray-600">
+        {!loading && !error && students.length > 0 && (
+          <table className="students-table">
+            <thead>
               <tr>
-                <th className="p-3">Name</th>
-                <th className="p-3">Class</th>
-                <th className="p-3">Status</th>
+                <th>Name</th>
+                <th>Class</th>
+                <th>Status</th>
               </tr>
             </thead>
 
             <tbody>
               {students.map((s) => (
-                <tr
-                  key={s.id}
-                  className="border-t hover:bg-gray-50 transition"
-                >
-                  <td className="p-3 font-medium">{s.name}</td>
-                  <td className="p-3">{s.class}</td>
-                  <td className="p-3">
+                <tr key={s.id}>
+                  <td>{s.name}</td>
+                  <td>{s.class}</td>
+                  <td>
                     <span
-                      className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                      className={
                         s.status === "Active"
-                          ? "bg-green-100 text-green-700"
-                          : "bg-red-100 text-red-700"
-                      }`}
+                          ? "status-active"
+                          : "status-inactive"
+                      }
                     >
                       {s.status}
                     </span>
@@ -149,5 +158,5 @@ export default function Students() {
         )}
       </div>
     </div>
-  )
+  );
 }

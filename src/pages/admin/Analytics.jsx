@@ -9,7 +9,10 @@ import {
   Pie,
   Cell,
   ResponsiveContainer,
-} from "recharts"
+  Legend,
+} from "recharts";
+
+import "./Analytics.css";
 
 const subjectData = [
   { subject: "Maths", score: 78 },
@@ -17,44 +20,41 @@ const subjectData = [
   { subject: "English", score: 72 },
   { subject: "History", score: 68 },
   { subject: "Computer", score: 90 },
-]
+];
 
 const attendanceData = [
   { name: "Present", value: 82 },
   { name: "Absent", value: 18 },
-]
+];
 
-const COLORS = ["#4ade80", "#f87171"]
+const COLORS = ["#22c55e", "#ef4444"];
 
 export default function Analytics() {
   return (
-    <div className="space-y-10">
-      <h1 className="text-3xl font-bold">Performance Analytics</h1>
+    <div className="analytics-container">
+      <h1 className="page-title">Performance Analytics</h1>
 
-      {/* SUBJECT WISE BAR CHART */}
-      <div className="bg-white p-6 rounded shadow">
-        <h2 className="text-xl font-semibold mb-4">
-          Subject-wise Performance
-        </h2>
+      {/* Subject Performance */}
+      <div className="chart-card">
+        <h2 className="chart-title">Subject-wise Performance</h2>
 
-        <ResponsiveContainer width="100%" height={300}>
+        <ResponsiveContainer width="100%" height={320}>
           <BarChart data={subjectData}>
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis dataKey="subject" />
             <YAxis />
             <Tooltip />
-            <Bar dataKey="score" fill="#6366f1" />
+            <Legend />
+            <Bar dataKey="score" fill="#4f46e5" radius={[6, 6, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>
 
-      {/* ATTENDANCE PIE CHART */}
-      <div className="bg-white p-6 rounded shadow">
-        <h2 className="text-xl font-semibold mb-4">
-          Attendance Overview
-        </h2>
+      {/* Attendance Chart */}
+      <div className="chart-card">
+        <h2 className="chart-title">Attendance Overview</h2>
 
-        <ResponsiveContainer width="100%" height={300}>
+        <ResponsiveContainer width="100%" height={320}>
           <PieChart>
             <Pie
               data={attendanceData}
@@ -62,17 +62,18 @@ export default function Analytics() {
               nameKey="name"
               cx="50%"
               cy="50%"
-              outerRadius={100}
+              outerRadius={110}
               label
             >
               {attendanceData.map((entry, index) => (
-                <Cell key={index} fill={COLORS[index]} />
+                <Cell key={`cell-${index}`} fill={COLORS[index]} />
               ))}
             </Pie>
             <Tooltip />
+            <Legend />
           </PieChart>
         </ResponsiveContainer>
       </div>
     </div>
-  )
+  );
 }

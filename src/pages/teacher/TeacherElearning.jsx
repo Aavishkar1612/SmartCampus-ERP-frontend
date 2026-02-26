@@ -1,92 +1,188 @@
 import { useState } from "react"
+import "./TeacherElearning.css"
 
 export default function TeacherElearning() {
+
+  const [materials, setMaterials] = useState([])
+  const [videos, setVideos] = useState([])
   const [videoLink, setVideoLink] = useState("")
 
+  const [question, setQuestion] = useState("")
+  const [optionA, setOptionA] = useState("")
+  const [optionB, setOptionB] = useState("")
+  const [optionC, setOptionC] = useState("")
+  const [optionD, setOptionD] = useState("")
+  const [correctAnswer, setCorrectAnswer] = useState("A")
+  const [quizList, setQuizList] = useState([])
+
+  /* Upload Material */
+  const handleMaterialUpload = (e) => {
+    const file = e.target.files[0]
+    if (!file) return
+    setMaterials([...materials, file.name])
+  }
+
+  const deleteMaterial = (index) => {
+    setMaterials(materials.filter((_, i) => i !== index))
+  }
+
+  /* Add Video */
+  const addVideo = () => {
+    if (!videoLink.trim()) return
+    setVideos([...videos, videoLink])
+    setVideoLink("")
+  }
+
+  const deleteVideo = (index) => {
+    setVideos(videos.filter((_, i) => i !== index))
+  }
+
+  /* Add Quiz Question */
+  const addQuestion = () => {
+    if (!question || !optionA || !optionB || !optionC || !optionD) {
+      alert("Please fill all fields")
+      return
+    }
+
+    const newQuestion = {
+      question,
+      options: {
+        A: optionA,
+        B: optionB,
+        C: optionC,
+        D: optionD,
+      },
+      correctAnswer,
+    }
+
+    setQuizList([...quizList, newQuestion])
+
+    // Reset fields
+    setQuestion("")
+    setOptionA("")
+    setOptionB("")
+    setOptionC("")
+    setOptionD("")
+    setCorrectAnswer("A")
+  }
+
+  const deleteQuestion = (index) => {
+    setQuizList(quizList.filter((_, i) => i !== index))
+  }
+
   return (
-    <div className="space-y-6">
-      
-      {/* PAGE TITLE */}
-      <div>
-        <h1 className="text-2xl font-bold text-gray-800">
-          🎥 E-Learning Management
-        </h1>
-        <p className="text-sm text-gray-500 mt-1">
-          Upload materials, manage videos and create quizzes
-        </p>
-      </div>
+    <div className="elearning-container">
 
-      {/* GRID LAYOUT */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <h1 className="page-title">🎥 E-Learning Management</h1>
+      <p className="page-subtitle">
+        Upload materials, manage videos and create quizzes
+      </p>
 
-        {/* Upload Materials */}
-        <div className="bg-white p-5 rounded-xl shadow border">
-          <h2 className="font-semibold text-gray-700 mb-4">
-            📄 Upload Study Material
-          </h2>
+      <div className="grid-layout">
 
-          <input
-            type="file"
-            className="block w-full text-sm text-gray-600
-                       file:mr-4 file:py-2 file:px-4
-                       file:rounded file:border-0
-                       file:bg-indigo-50 file:text-indigo-700
-                       hover:file:bg-indigo-100 mb-4"
-          />
-
-          <button className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-md transition">
-            Upload Material
-          </button>
+        {/* Upload Material */}
+        <div className="card">
+          <h2>📄 Upload Study Material</h2>
+          <input type="file" onChange={handleMaterialUpload} />
+          <ul className="list">
+            {materials.map((m, i) => (
+              <li key={i}>
+                {m}
+                <button onClick={() => deleteMaterial(i)}>Delete</button>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Add Video */}
-        <div className="bg-white p-5 rounded-xl shadow border">
-          <h2 className="font-semibold text-gray-700 mb-4">
-            ▶️ Add Video Lecture
-          </h2>
-
+        <div className="card">
+          <h2>▶️ Add Video Lecture</h2>
           <input
             type="text"
             placeholder="Paste YouTube / Zoom link"
             value={videoLink}
             onChange={(e) => setVideoLink(e.target.value)}
-            className="border p-2 w-full mb-4 rounded focus:ring-2 focus:ring-green-500 outline-none"
           />
+          <button onClick={addVideo}>Save Video</button>
 
-          <button className="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-md transition">
-            Save Video
-          </button>
+          <ul className="list">
+            {videos.map((v, i) => (
+              <li key={i}>
+                <a href={v} target="_blank" rel="noreferrer">
+                  {v}
+                </a>
+                <button onClick={() => deleteVideo(i)}>Delete</button>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
-      {/* QUIZ CREATION */}
-      <div className="bg-white p-6 rounded-xl shadow border">
-        <h2 className="font-semibold text-gray-700 mb-4">
-          🧠 Create Quiz
-        </h2>
+      {/* Quiz Section */}
+      <div className="card quiz-card">
+        <h2>🧠 Create Quiz</h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-          <input
-            type="text"
-            placeholder="Question"
-            className="border p-2 rounded focus:ring-2 focus:ring-purple-500 outline-none md:col-span-2"
-          />
+        <input
+          type="text"
+          placeholder="Enter Question"
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+        />
+
+        <div className="options-grid">
           <input
             type="text"
             placeholder="Option A"
-            className="border p-2 rounded"
+            value={optionA}
+            onChange={(e) => setOptionA(e.target.value)}
           />
           <input
             type="text"
             placeholder="Option B"
-            className="border p-2 rounded"
+            value={optionB}
+            onChange={(e) => setOptionB(e.target.value)}
+          />
+          <input
+            type="text"
+            placeholder="Option C"
+            value={optionC}
+            onChange={(e) => setOptionC(e.target.value)}
+          />
+          <input
+            type="text"
+            placeholder="Option D"
+            value={optionD}
+            onChange={(e) => setOptionD(e.target.value)}
           />
         </div>
 
-        <button className="bg-purple-600 hover:bg-purple-700 text-white px-5 py-2 rounded-md transition">
-          ➕ Add Question
-        </button>
+        <select
+          value={correctAnswer}
+          onChange={(e) => setCorrectAnswer(e.target.value)}
+        >
+          <option value="A">Correct Answer: A</option>
+          <option value="B">Correct Answer: B</option>
+          <option value="C">Correct Answer: C</option>
+          <option value="D">Correct Answer: D</option>
+        </select>
+
+        <button onClick={addQuestion}>➕ Add Question</button>
+
+        <div className="quiz-list">
+          {quizList.map((q, i) => (
+            <div key={i} className="quiz-item">
+              <h4>{q.question}</h4>
+              <p>A: {q.options.A}</p>
+              <p>B: {q.options.B}</p>
+              <p>C: {q.options.C}</p>
+              <p>D: {q.options.D}</p>
+              <strong>Correct: {q.correctAnswer}</strong>
+              <button onClick={() => deleteQuestion(i)}>Delete</button>
+            </div>
+          ))}
+        </div>
       </div>
+
     </div>
   )
 }

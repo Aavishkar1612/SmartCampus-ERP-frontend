@@ -1,3 +1,5 @@
+import "./ParentProgress.css";
+
 const subjects = [
   { name: "Mathematics", grade: "A", score: 78 },
   { name: "Science", grade: "A+", score: 85 },
@@ -8,19 +10,16 @@ const subjects = [
 
 export default function ParentProgress() {
   return (
-    <div className="mt-16 ml-12 mr-12 max-w-5xl space-y-10">
+    <div className="progress-container">
 
-      {/* ===== Page Title ===== */}
-      <h2 className="text-sm uppercase tracking-[0.35em] text-gray-500 text-center">
+      <h2 className="page-title">
         Student Academic Progress
       </h2>
 
-      {/* ===== Progress Grid ===== */}
-      <div className="bg-slate-900 border border-slate-700 rounded-lg p-6">
-
+      <div className="progress-box">
         <SectionTitle title="Subject-wise Performance Overview" />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+        <div className="progress-grid">
           {subjects.map((sub) => (
             <ProgressCard
               key={sub.name}
@@ -38,57 +37,40 @@ export default function ParentProgress() {
 /* ================= Helper Components ================= */
 
 function SectionTitle({ title }) {
-  return (
-    <h3 className="text-xs uppercase tracking-widest text-gray-400 border-b border-slate-700 pb-2">
-      {title}
-    </h3>
-  );
+  return <h3 className="section-title">{title}</h3>;
 }
 
 function ProgressCard({ subject, score, grade }) {
-  const barColor =
-    score >= 85
-      ? "bg-emerald-500"
-      : score >= 70
-      ? "bg-indigo-500"
-      : "bg-yellow-500";
 
-  const gradeColor =
-    grade === "A+" || grade === "A"
-      ? "text-emerald-400"
-      : grade.startsWith("B")
-      ? "text-indigo-400"
-      : "text-yellow-400";
+  let barClass = "progress-bar-yellow";
+  if (score >= 85) barClass = "progress-bar-green";
+  else if (score >= 70) barClass = "progress-bar-blue";
+
+  let gradeClass = "grade-yellow";
+  if (grade === "A+" || grade === "A") gradeClass = "grade-green";
+  else if (grade.startsWith("B")) gradeClass = "grade-blue";
 
   return (
-    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 space-y-3 hover:bg-slate-700 transition">
+    <div className="progress-card">
 
-      {/* Subject */}
-      <p className="text-gray-300 text-sm font-medium">{subject}</p>
+      <p className="subject-name">{subject}</p>
 
-      {/* Score */}
-      <div className="flex items-end justify-between">
-        <p className="text-3xl font-bold text-white">
+      <div className="score-row">
+        <p className="score">
           {score}
-          <span className="text-sm text-gray-400">%</span>
+          <span className="percent-symbol">%</span>
         </p>
-        <span className={`text-sm font-semibold ${gradeColor}`}>
-          {grade}
-        </span>
+        <span className={`grade ${gradeClass}`}>{grade}</span>
       </div>
 
-      {/* Progress Bar */}
-      <div className="w-full bg-slate-700 rounded-full h-2 overflow-hidden">
+      <div className="progress-bar-bg">
         <div
-          className={`${barColor} h-2`}
+          className={`progress-bar ${barClass}`}
           style={{ width: `${score}%` }}
         ></div>
       </div>
 
-      {/* Status */}
-      <p className="text-xs text-gray-400 text-right">
-        Performance Status
-      </p>
+      <p className="status-text">Performance Status</p>
     </div>
   );
 }
