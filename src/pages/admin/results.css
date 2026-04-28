@@ -3,7 +3,7 @@
   padding: 30px;
   background: #f4f6f9;
   min-height: 100vh;
-  color: #222; /* 🔥 All default text dark */
+  color: #222; 
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -121,7 +121,7 @@ thead {
 th {
   padding: 12px;
   text-align: left;
-  color: #111;  /* 🔥 Dark header text */
+  color: #111;  
   font-weight: 600;
   border-bottom: 1px solid #ccc;
 }
@@ -129,7 +129,7 @@ th {
 td {
   padding: 12px;
   border-bottom: 1px solid #eee;
-  color: #111;   /* 🔥 Dark table content */
+  color: #111;  
 }
 
 tbody tr:hover {
@@ -163,7 +163,7 @@ tbody tr:hover {
   border-radius: 12px;
   font-size: 12px;
   font-weight: bold;
-  color: #111; /* Dark text inside badge */
+  color: #111; 
 }
 
 .badge.pass {

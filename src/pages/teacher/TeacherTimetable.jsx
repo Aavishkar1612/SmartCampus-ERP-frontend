@@ -88,6 +88,7 @@ export default function TeacherTimetable() {
             <option>Wednesday</option>
             <option>Thursday</option>
             <option>Friday</option>
+            <option>Saturday</option>
           </select>
 
           <input

@@ -1,12 +1,67 @@
+import { Outlet, useLocation } from "react-router-dom";
 import Sidebar from "../../components/Sidebar";
-import { Outlet } from "react-router-dom";
 
 export default function AdminLayout() {
+  const location = useLocation();
+
+  // Dynamic Page Title
+  const getPageTitle = () => {
+    if (location.pathname.includes("students")) return "Student Management";
+    if (location.pathname.includes("attendance")) return "Attendance";
+    if (location.pathname.includes("fees")) return "Fees";
+    if (location.pathname.includes("results")) return "Results";
+    if (location.pathname.includes("analytics")) return "Analytics";
+    if (location.pathname.includes("timetable")) return "Timetable";
+    if (location.pathname.includes("notifications")) return "Notifications";
+    if (location.pathname.includes("elearning")) return "E-Learning";
+
+    return "Dashboard";
+  };
+
   return (
-    <div className="flex min-h-screen">
+    <div className="layout">
+      
+      {/* ✅ Sidebar */}
       <Sidebar />
-      <div className="flex-1 p-6 bg-gray-100">
-        <Outlet />
+
+      {/* ✅ Main Content */}
+      <div className="main-content">
+        
+        {/* 🔝 Topbar */}
+        <header className="sticky top-0 z-10 h-14 bg-white shadow flex items-center justify-between px-6">
+          
+          {/* Left */}
+          <h1 className="text-lg font-semibold text-gray-700">
+            {getPageTitle()}
+          </h1>
+
+          {/* Right */}
+          <div className="flex items-center gap-4">
+            <span className="text-sm text-gray-600">Welcome, Admin</span>
+
+            <div className="w-9 h-9 flex items-center justify-center rounded-full bg-blue-100">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-5 h-5 text-blue-700"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 4l7 4v4c0 5-3.5 9-7 10-3.5-1-7-5-7-10V8l7-4z"
+                />
+              </svg>
+            </div>
+          </div>
+        </header>
+
+        {/* 📄 Page Content */}
+        <main className="p-6">
+          <Outlet />
+        </main>
       </div>
     </div>
   );

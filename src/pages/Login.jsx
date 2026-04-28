@@ -1,180 +1,291 @@
-import { useState, useCallback, memo, useEffect } from "react";
+import { useState, useCallback, useRef, useEffect, memo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
 import "./Login.css";
 
-/* -------------------------------------------------------------------------- */
-/*                                ROLE CONFIG                                 */
-/* -------------------------------------------------------------------------- */
+/* ================= CONSTANTS ================= */
 
-const ROLE_CONFIG = Object.freeze({
-  admin: {
-    label: "Administration",
-    description:
-      "Governance, system configuration, and institutional oversight",
-    buttonText: "Enter Administrator Portal",
+const ROLES = ["admin", "teacher", "parent"];
+
+const DASHBOARD_ROUTES = {
+  admin: "/admin",
+  teacher: "/teacher",
+  parent: "/parent",
+};
+
+const ROLE_THEME = {
+  admin: "blue",
+  teacher: "orange",
+  parent: "green",
+};
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/* ================= ANIMATIONS ================= */
+
+const container = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.25,
+    },
   },
-  teacher: {
-    label: "Faculty",
-    description:
-      "Academic delivery, assessment, and student mentorship",
-    buttonText: "Enter Faculty Portal",
+};
+
+const card = {
+  hidden: {
+    opacity: 0,
+    scale: 0.9,
+    y: 60,
+    filter: "blur(10px)",
   },
-  parent: {
-    label: "Parent / Guardian",
-    description:
-      "Student progress monitoring and official communication",
-    buttonText: "Enter Parent Portal",
+  visible: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: {
+      type: "spring",
+      stiffness: 120,
+      damping: 14,
+    },
   },
-});
+};
 
-const ROLE_KEYS = Object.keys(ROLE_CONFIG);
+const item = {
+  hidden: { opacity: 0, y: 25 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4 },
+  },
+};
 
-/* -------------------------------------------------------------------------- */
-/*                               ROLE CARD UI                                 */
-/* -------------------------------------------------------------------------- */
+/* ================= SUB COMPONENTS ================= */
 
-const RoleCard = memo(function RoleCard({ id, activeRole, onSelect }) {
-  const isActive = activeRole === id;
-  const config = ROLE_CONFIG[id];
-
-  return (
-    <div className="col-md-4 mb-4">
+const RoleSwitcher = memo(({ role, setRole }) => (
+  <div className="role-switch" role="tablist">
+    {ROLES.map((r) => (
       <button
+        key={r}
         type="button"
-        onClick={() => onSelect(id)}
-        className={`role-card ${isActive ? "active-role" : ""}`}
+        className={role === r ? "active" : ""}
+        onClick={() => setRole(r)}
       >
-        <h5 className="role-title">{config.label}</h5>
-        <p className="role-description">{config.description}</p>
+        {r}
       </button>
-    </div>
-  );
-});
+    ))}
+  </div>
+));
 
-/* -------------------------------------------------------------------------- */
-/*                                   LOGIN                                    */
-/* -------------------------------------------------------------------------- */
+const InputField = memo(
+  ({ id, label, type = "text", value, onChange, autoFocus }) => (
+    <div className="input-group">
+      <input
+        id={id}
+        type={type}
+        value={value}
+        placeholder=" "
+        required
+        autoFocus={autoFocus}
+        autoComplete={id}
+        onChange={onChange}
+      />
+      <label htmlFor={id}>{label}</label>
+    </div>
+  )
+);
+
+const LoginButton = memo(({ loading, disabled }) => (
+  <motion.button
+    className="login-btn"
+    type="submit"
+    disabled={loading || disabled}
+    whileTap={{ scale: 0.95 }}
+    whileHover={{ scale: 1.02 }}
+  >
+    {loading ? "Logging in..." : "Enter Platform →"}
+  </motion.button>
+));
+
+/* ================= MAIN ================= */
 
 export default function Login() {
-  const [role, setRole] = useState("admin");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-
   const navigate = useNavigate();
   const { login } = useAuth();
 
-  /* -------------------------- KEYBOARD NAVIGATION -------------------------- */
+  const isMounted = useRef(true);
+  const cardRef = useRef(null);
+
+  const [role, setRole] = useState("admin");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState(false);
+
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  /* ================= EFFECT CLEANUP ================= */
   useEffect(() => {
-    const handleKey = (e) => {
-      const currentIndex = ROLE_KEYS.indexOf(role);
-
-      if (e.key === "ArrowDown") {
-        setRole(ROLE_KEYS[(currentIndex + 1) % ROLE_KEYS.length]);
-      }
-
-      if (e.key === "ArrowUp") {
-        setRole(
-          ROLE_KEYS[
-            (currentIndex - 1 + ROLE_KEYS.length) % ROLE_KEYS.length
-          ]
-        );
-      }
+    return () => {
+      isMounted.current = false;
     };
+  }, []);
 
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [role]);
+  /* ================= TILT HANDLERS ================= */
+  const handleMove = useCallback((e) => {
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
 
-  /* ------------------------------- LOGIN ---------------------------------- */
-  const handleLogin = useCallback(() => {
+    setTilt({ x: x * 12, y: y * 12 });
+  }, []);
+
+  const handleLeave = useCallback(() => {
+    setTilt({ x: 0, y: 0 });
+  }, []);
+
+  /* ================= INPUT HANDLERS ================= */
+  const handleEmail = useCallback((e) => {
+    setEmail(e.target.value);
     setError("");
+  }, []);
 
-    if (!email || !password) {
-      setError("Please enter email and password");
-      return;
-    }
+  const handlePassword = useCallback((e) => {
+    setPassword(e.target.value);
+    setError("");
+  }, []);
 
-    const result = login(role, email, password);
+  /* ================= SUBMIT ================= */
+  const handleSubmit = useCallback(
+    async (e) => {
+      e.preventDefault();
 
-    if (!result.success) {
-      setError(result.message);
-      return;
-    }
+      if (loading) return;
 
-    navigate(`/${role}`);
-  }, [login, navigate, role, email, password]);
+      setError("");
+
+      if (!EMAIL_REGEX.test(email)) {
+        setError("Enter a valid email");
+        return;
+      }
+
+      if (password.length < 4) {
+        setError("Min 4 characters required");
+        return;
+      }
+
+      try {
+        setLoading(true);
+
+        const res = await login(role, email, password);
+
+        if (!res.success) {
+          if (isMounted.current) {
+            setError(res.message || "Login failed");
+          }
+          return;
+        }
+
+        // 🎬 cinematic exit
+        setSuccess(true);
+
+        setTimeout(() => {
+          navigate(DASHBOARD_ROUTES[role]);
+        }, 900);
+
+      } catch {
+        if (isMounted.current) {
+          setError("Server error");
+        }
+      } finally {
+        if (isMounted.current) {
+          setLoading(false);
+        }
+      }
+    },
+    [role, email, password, login, navigate, loading]
+  );
+
+  const isFormInvalid = !email || !password;
+
+  /* ================= RENDER ================= */
 
   return (
-    <div className="login-page">
-      <div className="container">
-        <div className="login-card">
+    <motion.div
+      className={`glass-wrapper ${ROLE_THEME[role]}`}
+      variants={container}
+      initial="hidden"
+      animate="visible"
+    >
+      {/* 🎥 blobs */}
+      <div className="blob"></div>
+      <div className="blob right"></div>
 
-          {/* HEADER */}
-          <div className="text-center mb-5">
-            <div className="icon-wrapper mb-3">
-              <Sparkles size={28} />
-            </div>
-            <h1 className="brand-title">SmartCampus ERP</h1>
-            <p className="brand-subtitle">
-              Intelligent Academic Infrastructure for Modern Institutions
-            </p>
-          </div>
+      <motion.div
+        ref={cardRef}
+        className="glass-card"
+        variants={card}
+        onMouseMove={handleMove}
+        onMouseLeave={handleLeave}
+        animate={
+          success
+            ? { scale: 0.75, opacity: 0, filter: "blur(12px)" }
+            : { scale: 1 }
+        }
+        style={{
+          transform: `rotateX(${-tilt.y}deg) rotateY(${tilt.x}deg)`
+        }}
+      >
+        <motion.h1 variants={item}>SmartCampus</motion.h1>
 
-          {/* ROLE SELECTION */}
-          <div className="row justify-content-center mb-5">
-            {ROLE_KEYS.map((id) => (
-              <RoleCard
-                key={id}
-                id={id}
-                activeRole={role}
-                onSelect={setRole}
-              />
-            ))}
-          </div>
+        <motion.div variants={item}>
+          <RoleSwitcher role={role} setRole={setRole} />
+        </motion.div>
 
-          {/* LOGIN FORM */}
-          <div className="row justify-content-center">
-            <div className="col-md-6">
-              <input
-                type="email"
-                className="form-control form-control-lg mb-3"
-                placeholder="Institutional Email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
+        <motion.form onSubmit={handleSubmit} variants={container}>
+          
+          <motion.div variants={item}>
+            <InputField
+              id="email"
+              label="Email"
+              type="email"
+              value={email}
+              onChange={handleEmail}
+              autoFocus
+            />
+          </motion.div>
 
-              <input
-                type="password"
-                className="form-control form-control-lg mb-3"
-                placeholder="Password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
+          <motion.div variants={item}>
+            <InputField
+              id="password"
+              label="Password"
+              type="password"
+              value={password}
+              onChange={handlePassword}
+            />
+          </motion.div>
 
-              {error && (
-                <div className="alert alert-danger text-center py-2">
-                  {error}
-                </div>
-              )}
+          {error && (
+            <motion.p
+              className="error-text"
+              initial={{ x: -8, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+            >
+              {error}
+            </motion.p>
+          )}
 
-              <button
-                onClick={handleLogin}
-                className="btn btn-success btn-lg w-100 login-btn"
-              >
-                {ROLE_CONFIG[role].buttonText}
-              </button>
-            </div>
-          </div>
+          <motion.div variants={item}>
+            <LoginButton loading={loading} disabled={isFormInvalid} />
+          </motion.div>
 
-          <div className="text-center mt-5 footer-text">
-            AI-powered • Secure • Enterprise-grade Academic Platform
-          </div>
-
-        </div>
-      </div>
-    </div>
+        </motion.form>
+      </motion.div>
+    </motion.div>
   );
-}
+} 
